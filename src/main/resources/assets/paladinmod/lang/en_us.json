@@ -1,0 +1,22 @@
+{
+	"item.paladinmod.paladin_helmet": "Paladin Helmet",
+	"item.paladinmod.paladin_chestplate": "Paladin Chestplate",
+	"item.paladinmod.paladin_leggings": "Paladin Leggings",
+	"item.paladinmod.paladin_boots": "Paladin Boots",
+	"item.paladinmod.paladin_sword": "Paladin Sword",
+	"item.paladinmod.nether_guardian_helmet": "Nether Guardian Helmet",
+	"item.paladinmod.nether_guardian_chestplate": "Nether Guardian Chestplate",
+	"item.paladinmod.nether_guardian_leggings": "Nether Guardian Leggings",
+	"item.paladinmod.nether_guardian_boots": "Nether Guardian Boots",
+	"item.paladinmod.nether_guardian_sword": "Nether Guardian Blade",
+	"item.paladinmod.end_guardian_helmet": "End Guardian Helmet",
+	"item.paladinmod.end_guardian_chestplate": "End Guardian Chestplate",
+	"item.paladinmod.end_guardian_leggings": "End Guardian Leggings",
+	"item.paladinmod.end_guardian_boots": "End Guardian Boots",
+	"item.paladinmod.end_guardian_sword": "End Guardian Blade",
+	"message.paladinmod.missing_items": "The ritual lacks its required offerings.",
+	"message.paladinmod.paladin_ritual": "The Overworld Paladin ritual is complete!",
+	"message.paladinmod.nether_ritual": "The Nether Guardian ritual is complete!",
+	"message.paladinmod.end_ritual": "The End Guardian ritual is complete!",
+	"message.paladinmod.dragon_rank": "Dragon Egg power rank %s awakened!"
+}
