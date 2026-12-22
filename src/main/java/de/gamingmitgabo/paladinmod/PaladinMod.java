@@ -1,10 +1,12 @@
 package de.gamingmitgabo.paladinmod;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import com.mojang.serialization.Codec;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.Registry;
@@ -20,6 +22,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -30,10 +33,13 @@ import net.minecraft.world.level.block.Blocks;
 
 public final class PaladinMod implements ModInitializer {
 	public static final String MOD_ID = "paladinmod";
-	private static final String EGG_PROGRESS_PREFIX = MOD_ID + ":egg_minutes=";
 	private static final int EGG_MINUTES_PER_RANK = 10;
 	private static final int MAX_DRAGON_RANK = 5;
 	private static int serverTicks;
+	private static final AttachmentType<Integer> EGG_MINUTES = AttachmentRegistry.create(
+			Identifier.fromNamespaceAndPath(MOD_ID, "egg_minutes"),
+			builder -> builder.initializer(() -> 0).persistent(Codec.INT).copyOnDeath()
+	);
 
 	public static final Item PALADIN_HELMET = armor("paladin_helmet", Items.DIAMOND_HELMET);
 	public static final Item PALADIN_CHESTPLATE = armor("paladin_chestplate", Items.DIAMOND_CHESTPLATE);
@@ -90,7 +96,7 @@ public final class PaladinMod implements ModInitializer {
 				return InteractionResult.PASS;
 			}
 			if (!hasCosts(player, ritual.costs())) {
-				serverPlayer.displayClientMessage(Component.translatable("message.paladinmod.missing_items"), true);
+				serverPlayer.sendSystemMessage(Component.translatable("message.paladinmod.missing_items"));
 				return InteractionResult.SUCCESS;
 			}
 
@@ -99,10 +105,10 @@ public final class PaladinMod implements ModInitializer {
 			for (Item reward : ritual.rewards()) {
 				ItemStack stack = new ItemStack(reward);
 				if (!player.getInventory().add(stack)) {
-					player.drop(stack, false);
+					level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), stack));
 				}
 			}
-			serverPlayer.displayClientMessage(Component.translatable(ritual.successMessage()), false);
+			serverPlayer.sendSystemMessage(Component.translatable(ritual.successMessage()));
 			level.playSound(null, hit.getBlockPos(), SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.0F);
 			return InteractionResult.SUCCESS;
 		});
@@ -124,10 +130,10 @@ public final class PaladinMod implements ModInitializer {
 					minutes++;
 					setEggMinutes(player, minutes);
 					if (minutes % EGG_MINUTES_PER_RANK == 0 && minutes / EGG_MINUTES_PER_RANK <= MAX_DRAGON_RANK) {
-						player.displayClientMessage(Component.translatable(
+						player.sendSystemMessage(Component.translatable(
 								"message.paladinmod.dragon_rank",
 								minutes / EGG_MINUTES_PER_RANK
-						), false);
+						));
 					}
 				}
 				if (refreshPowers) {
@@ -215,21 +221,11 @@ public final class PaladinMod implements ModInitializer {
 	}
 
 	private static int eggMinutes(Player player) {
-		for (String tag : player.getTags()) {
-			if (tag.startsWith(EGG_PROGRESS_PREFIX)) {
-				return Math.max(0, Integer.parseInt(tag.substring(EGG_PROGRESS_PREFIX.length())));
-			}
-		}
-		return 0;
+		return player.getAttachedOrCreate(EGG_MINUTES);
 	}
 
 	private static void setEggMinutes(Player player, int minutes) {
-		for (String tag : new ArrayList<>(player.getTags())) {
-			if (tag.startsWith(EGG_PROGRESS_PREFIX)) {
-				player.removeTag(tag);
-			}
-		}
-		player.addTag(EGG_PROGRESS_PREFIX + minutes);
+		player.setAttached(EGG_MINUTES, minutes);
 	}
 
 	private static void applyDragonPowers(ServerPlayer player, int rank) {
