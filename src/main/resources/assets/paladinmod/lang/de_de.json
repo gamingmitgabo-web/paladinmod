@@ -1,0 +1,22 @@
+{
+	"item.paladinmod.paladin_helmet": "Paladinhelm",
+	"item.paladinmod.paladin_chestplate": "Paladinbrustplatte",
+	"item.paladinmod.paladin_leggings": "Paladinbeinschutz",
+	"item.paladinmod.paladin_boots": "Paladinstiefel",
+	"item.paladinmod.paladin_sword": "Paladinschwert",
+	"item.paladinmod.nether_guardian_helmet": "Netherwaechterhelm",
+	"item.paladinmod.nether_guardian_chestplate": "Netherwaechterbrustplatte",
+	"item.paladinmod.nether_guardian_leggings": "Netherwaechterbeinschutz",
+	"item.paladinmod.nether_guardian_boots": "Netherwaechterstiefel",
+	"item.paladinmod.nether_guardian_sword": "Netherwaechterklinge",
+	"item.paladinmod.end_guardian_helmet": "Endwaechterhelm",
+	"item.paladinmod.end_guardian_chestplate": "Endwaechterbrustplatte",
+	"item.paladinmod.end_guardian_leggings": "Endwaechterbeinschutz",
+	"item.paladinmod.end_guardian_boots": "Endwaechterstiefel",
+	"item.paladinmod.end_guardian_sword": "Endwaechterklinge",
+	"message.paladinmod.missing_items": "Dem Ritual fehlen die benoetigten Opfergaben.",
+	"message.paladinmod.paladin_ritual": "Das Paladinritual der Oberwelt ist vollendet!",
+	"message.paladinmod.nether_ritual": "Das Ritual der Netherwaechter ist vollendet!",
+	"message.paladinmod.end_ritual": "Das Ritual der Endwaechter ist vollendet!",
+	"message.paladinmod.dragon_rank": "Drachenei-Kraftstufe %s erwacht!"
+}
